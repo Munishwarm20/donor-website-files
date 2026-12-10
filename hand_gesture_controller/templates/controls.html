@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Gesture controls{% endblock %}
+{% block breadcrumb %}Gesture controls{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow">SAFE COMPUTER CONTROL</div><h1>Gesture controls</h1><p>Review the gesture-to-action map and explicitly allow or stop computer control.</p></div>
+  <a class="btn btn-outline-primary app-button" href="{{ url_for('settings') }}"><i class="bi bi-sliders me-2"></i>Configure gestures</a>
+</section>
+<section class="panel controller-banner">
+  <div class="controller-banner-icon"><i class="bi bi-shield-check"></i></div>
+  <div class="controller-banner-copy"><h2>Computer control permission</h2><p>Control is off by default. Camera recognition does not move your mouse or change volume until you enable it here.</p><div class="controller-state" id="controllerBannerState"><span class="status-dot"></span>Checking status…</div></div>
+  <div class="controller-banner-actions"><button class="btn btn-primary app-button" id="controlsEnable"><i class="bi bi-unlock me-2"></i>Enable control</button><button class="btn btn-danger app-button" id="controlsStop"><i class="bi bi-exclamation-octagon me-2"></i>Emergency stop</button></div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Available gestures</h2><p>Actions run only while computer control is enabled.</p></div><span class="pill pill-green">Rule-based · MediaPipe landmarks</span></div>
+  <div class="gesture-grid">
+    <article class="gesture-card" data-gesture="Index Finger"><span class="gesture-symbol"><i class="bi bi-cursor"></i></span><div><h3>Index Finger</h3><p>Move cursor</p></div><span class="gesture-enabled">Enabled</span></article>
+    <article class="gesture-card" data-gesture="Two Fingers"><span class="gesture-symbol"><i class="bi bi-arrows-vertical"></i></span><div><h3>Two Fingers</h3><p>Scroll</p></div><span class="gesture-enabled">Enabled</span></article>
+    <article class="gesture-card" data-gesture="Thumbs Up"><span class="gesture-symbol"><i class="bi bi-hand-thumbs-up"></i></span><div><h3>Thumbs Up</h3><p>Volume up</p></div><span class="gesture-enabled">Enabled</span></article>
+    <article class="gesture-card" data-gesture="Thumbs Down"><span class="gesture-symbol"><i class="bi bi-hand-thumbs-down"></i></span><div><h3>Thumbs Down</h3><p>Volume down</p></div><span class="gesture-enabled">Enabled</span></article>
+    <article class="gesture-card" data-gesture="Fist"><span class="gesture-symbol"><i class="bi bi-hand-fist"></i></span><div><h3>Fist</h3><p>Pause / resume</p></div><span class="gesture-enabled">Enabled</span></article>
+    <article class="gesture-card" data-gesture="Open Palm"><span class="gesture-symbol"><i class="bi bi-hand"></i></span><div><h3>Open Palm</h3><p>Emergency stop</p></div><span class="gesture-enabled">Enabled</span></article>
+    <article class="gesture-card" data-gesture="OK Gesture"><span class="gesture-symbol"><i class="bi bi-circle"></i></span><div><h3>OK Gesture</h3><p>Click</p></div><span class="gesture-enabled">Enabled</span></article>
+  </div>
+</section>
+<section class="safety-note"><i class="bi bi-shield-lock"></i><span>No arbitrary keyboard shortcuts or system commands are executed. The emergency stop immediately revokes control permission.</span></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

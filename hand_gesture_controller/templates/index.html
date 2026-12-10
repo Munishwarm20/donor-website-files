@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p>Your gesture control system at a glance.</p></div>
+  {% if not config["DASHBOARD_ONLY"] %}
+  <a class="btn btn-primary app-button" href="{{ url_for('live_detection') }}"><i class="bi bi-camera-video me-2"></i>Open live detection</a>
+  {% endif %}
+</section>
+<div class="stat-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total gestures</span><span class="stat-icon blue"><i class="bi bi-hand-index"></i></span></div><div class="stat-value" id="totalGestures">—</div><div class="stat-foot"><span>All-time detections</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Active gestures</span><span class="stat-icon violet"><i class="bi bi-activity"></i></span></div><div class="stat-value" id="activeGestures">—</div><div class="stat-foot"><span>Last 24 hours</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Controller</span><span class="stat-icon green"><i class="bi bi-mouse"></i></span></div><div class="stat-value stat-word" id="controllerStatus">Loading</div><div class="stat-foot"><span class="status-dot" id="controllerDot"></span><span id="controllerHint">Checking permission</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Webcam</span><span class="stat-icon amber"><i class="bi bi-camera-video"></i></span></div><div class="stat-value stat-word" id="webcamStatus">Loading</div><div class="stat-foot"><span class="status-dot" id="webcamDot"></span><span id="webcamHint">Checking camera</span></div></article>
+</div>
+<div class="content-grid dashboard-grid">
+  <section class="panel chart-panel">
+    <div class="panel-heading"><div><h2>Gesture activity</h2><p>Recorded detections by hour</p></div><span class="pill pill-blue"><i class="bi bi-clock me-1"></i>Last 24 hours</span></div>
+    <div class="chart-wrap"><canvas id="activityChart" aria-label="Gesture detections by hour"></canvas></div>
+  </section>
+  <section class="panel usage-panel">
+    <div class="panel-heading"><div><h2>Gesture usage</h2><p>Most frequently detected</p></div><i class="bi bi-bar-chart-line panel-heading-icon"></i></div>
+    <div id="usageList" class="usage-list"><div class="empty-state">Loading activity…</div></div>
+  </section>
+</div>
+<section class="panel recent-panel">
+  <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest events saved to your local history</p></div><a class="text-link" href="{{ url_for('history') }}">View history <i class="bi bi-arrow-up-right"></i></a></div>
+  <div class="table-responsive"><table class="table app-table mb-0"><thead><tr><th>GESTURE</th><th>ACTION</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="recentActivities"><tr><td colspan="4" class="empty-state">Loading records…</td></tr></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

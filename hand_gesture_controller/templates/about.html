@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}About project{% endblock %}
+{% block breadcrumb %}About project{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow">ABOUT GESTUREFLOW</div><h1>Hands-free, by design.</h1><p>A local-first gesture recognition and computer control project.</p></div>
+</section>
+<section class="about-hero panel"><span class="about-mark"><i class="bi bi-hand-index-thumb"></i></span><div><div class="eyebrow">REAL-TIME · ON-DEVICE · OPT-IN</div><h2>AI Hand Controller</h2><p>MediaPipe hand landmarks and transparent rules translate a small set of hand gestures into computer actions. No custom model training or cloud video processing is used.</p></div></section>
+<div class="content-grid about-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>How recognition works</h2><p>Deterministic landmark-based classification</p></div></div><p class="body-copy">The webcam feed is read by OpenCV and analyzed with MediaPipe Hands. Finger positions and relative landmark distances classify gestures; a short debounce period helps filter unstable frames. The optional confidence field is omitted because this rule-based classifier does not produce a calibrated confidence score.</p></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Privacy &amp; safety</h2><p>Your device stays in control</p></div></div><ul class="feature-list"><li><i class="bi bi-check-circle"></i>Camera processing runs on the local computer.</li><li><i class="bi bi-check-circle"></i>Computer control starts disabled and requires an explicit action.</li><li><i class="bi bi-check-circle"></i>Emergency stop revokes computer-control permission.</li><li><i class="bi bi-check-circle"></i>Only mouse actions and fixed volume controls are supported.</li><li><i class="bi bi-check-circle"></i>Gesture history and preferences are stored in SQLite.</li></ul></section>
+</div>
+<section class="panel tech-panel"><div class="panel-heading"><div><h2>Technology</h2><p>Project components</p></div></div><div class="tech-tags"><span>Python</span><span>Flask</span><span>OpenCV</span><span>MediaPipe</span><span>NumPy</span><span>PyAutoGUI</span><span>SQLite</span><span>Bootstrap 5</span><span>Chart.js</span></div></section>
+{% endblock %}
