@@ -70,6 +70,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Open <http://127.0.0.1:5000> in your browser. Keep the terminal running while you use the app. Stop Flask with `Ctrl+C`.
 To open the browser from another VS Code terminal, run `Start-Process "http://127.0.0.1:5000"`.
+You can also start the application through the entry module with `python index.py`.
 Run the backend smoke tests with `python -m unittest discover -s tests -v`.
 
 ## Public dashboard deployment
